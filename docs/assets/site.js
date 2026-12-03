@@ -2,8 +2,6 @@
 (function () {
   "use strict";
 
-  const ZIP_NAME = "CyberWitch-1.0.0-Windows.zip";
-
   const FR = {
     skip: "Aller au contenu",
     nav_features: "Fonctionnalités",
@@ -130,29 +128,10 @@
   });
 
   // ---------------------------------------------------------- download links
-  function repository() {
-    const configured = document.querySelector('meta[name="cyberwitch-repo"]').content.trim();
-    if (configured) return configured;
-    const host = location.hostname;
-    if (host.endsWith(".github.io")) {  // https://<owner>.github.io/<repo>/
-      const owner = host.split(".")[0];
-      const first = location.pathname.split("/").filter(Boolean)[0];
-      return `${owner}/${first && !first.endsWith(".html") ? first : `${owner}.github.io`}`;
-    }
-    return null;
-  }
-
-  const repo = repository();
-  if (repo) {
-    const base = `https://github.com/${repo}`;
-    document.querySelectorAll(".js-download").forEach((a) => {
-      a.href = `${base}/releases/latest/download/${ZIP_NAME}`;
-    });
-    document.querySelectorAll(".js-github").forEach((a) => { a.href = base; });
-  } else {
-    // local preview / unknown host: buttons lead to the install steps
-    document.querySelectorAll(".js-repo-missing").forEach((p) => { p.hidden = false; });
-  }
+  // All Download / GitHub buttons and links are hardcoded in the HTML to the
+  // repository (https://github.com/FZ-EL-MAHJOUR/CyberWitch) and open in a new
+  // tab, so nothing is rewritten here. The "coming soon" note stays hidden.
+  document.querySelectorAll(".js-repo-missing").forEach((p) => { p.hidden = true; });
 
   // ----------------------------------------------------------------- start
   let saved = null;
