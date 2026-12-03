@@ -1,4 +1,4 @@
-// CyberWitch landing page — made by Fatima Zahra
+// CyberWitch landing page — made by Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR)
 (function () {
   "use strict";
 
@@ -77,7 +77,7 @@
     tech_feeds: "— liste en direct des sites de phishing actifs",
     tech_breach: "— sources de fuites de données",
     final_title: "Prêt à laisser la sorcière veiller sur vous ?",
-    made_by: "Créé par Fatima Zahra",
+    made_by: "Créé par Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR)",
     footer_privacy: "Politique de confidentialité",
   };
 

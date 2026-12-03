@@ -1,4 +1,4 @@
-// CyberWitch live Website Protection demo — made by Fatima Zahra.
+// CyberWitch live Website Protection demo — made by Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).
 // JavaScript port of the desktop detection rules
 // (cyberwitch/engines/url_scanner.py + domains.py) and of the extension
 // blocking behaviour (extension/background.js + warning.js).
@@ -598,7 +598,7 @@
       blocked_label: "Blocked address", back: "Back to safety",
       proceed: "Continue anyway (not recommended)",
       confirm: "The witch strongly advises against this site.\n\nNever enter a password or bank details. Continue anyway?",
-      foot: "Checked by the CyberWitch detection rules in your browser · You browse. We protect. · Made by Fatima Zahra",
+      foot: "Checked by the CyberWitch detection rules in your browser · You browse. We protect. · Made by Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR)",
       paused_scan: "Protection is paused — enable it to block dangerous sites.",
     },
     fr: {
@@ -633,7 +633,7 @@
       blocked_label: "Adresse bloquée", back: "Retour à la sécurité",
       proceed: "Continuer quand même (déconseillé)",
       confirm: "La sorcière te déconseille fortement ce site.\n\nNe saisis jamais de mot de passe ni de coordonnées bancaires. Continuer quand même ?",
-      foot: "Vérifié par les règles de détection CyberWitch dans votre navigateur · You browse. We protect. · Créé par Fatima Zahra",
+      foot: "Vérifié par les règles de détection CyberWitch dans votre navigateur · You browse. We protect. · Créé par Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR)",
       paused_scan: "La protection est en pause — activez-la pour bloquer les sites dangereux.",
     },
   };

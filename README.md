@@ -9,7 +9,7 @@
 personality.** It detects phishing sites, booby-trapped files and documents, scam
 messages and data leaks — warns you with spooky Halloween alerts — and explains how
 to stay safe. It runs in the background (pumpkin tray icon), so protection continues
-even with the window closed. **Created by Fatima Zahra.**
+even with the window closed. **Created by Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).**
 
 **Try it live:** the website shipped in [`docs/`](docs/index.html#demo) includes a
 working Website Protection demo — the same detection rules as the desktop app
@@ -51,7 +51,7 @@ protection continue même quand la fenêtre est fermée.
 
 ---
 
-**Créé par Fatima Zahra.**
+**Créé par Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).**
 
 ## 0. Publier ce dépôt sur GitHub
 
@@ -312,7 +312,7 @@ Paramètres → « Effacer l'historique » supprime les historiques et alertes.
 
 Ce projet est publié sous la licence **MIT** — voir [`LICENSE`](LICENSE).
 
-Copyright © 2026 Fatima Zahra.
+Copyright © 2026 Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).
 
 ### Remarques de licence pour les ressources
 
