@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "CyberWitch — Website Protection",
+  "short_name": "CyberWitch",
+  "author": "Fatima Zahra",
+  "version": "1.0.0",
+  "description": "You browse. We protect. Vérifie chaque site avec l'application CyberWitch avant que vous ne poursuiviez.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "CyberWitch",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["webNavigation", "tabs", "storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "web_accessible_resources": [],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

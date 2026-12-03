@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy — CyberWitch</title>
+  <meta name="description" content="Privacy policy of the CyberWitch desktop application and browser extension.">
+  <meta name="author" content="Fatima Zahra">
+  <meta name="theme-color" content="#0a0510">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .policy { max-width: 820px; padding: 60px 0 90px; }
+    .policy h2 { font-size: 1.6rem; margin-top: 1.8em; }
+    .policy p, .policy li { color: var(--muted); }
+    .policy strong { color: var(--text); }
+    .policy table { width: 100%; border-collapse: collapse; margin: 1em 0 1.5em; font-size: 0.95rem; }
+    .policy th, .policy td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .policy th { color: var(--text); font-family: var(--sans); }
+    .policy .updated { color: var(--dim); }
+    .back { display: inline-block; margin-bottom: 28px; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><img src="assets/img/logo_banner.webp" alt="CyberWitch" width="210" height="62"></a>
+    </div>
+  </header>
+
+  <main class="wrap policy">
+    <a class="back" href="index.html">← Back to CyberWitch</a>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: December 2, 2026 · Applies to the CyberWitch desktop application (Windows)
+      and the CyberWitch browser extension (Chrome / Edge). <em>Une version française se trouve plus bas.</em></p>
+
+    <p>CyberWitch is a free security assistant made by <strong>Fatima Zahra</strong>. It is built so that your
+      data stays on your computer. CyberWitch has <strong>no account, no advertising, no analytics and no
+      tracking</strong>, and the developer does not run any server that receives your data.</p>
+
+    <h2>1. What the browser extension does</h2>
+    <p>To warn you before you visit a dangerous website, the extension reads the address (URL) of the pages you
+      open in your browser tabs. Each address is sent <strong>only to the CyberWitch application running on your
+      own computer</strong>, at <code>http://127.0.0.1</code>. It is never sent to the developer or to any other
+      party by the extension.</p>
+    <ul>
+      <li>Addresses of safe websites are <strong>not stored</strong>; only a counter of checked pages is kept.</li>
+      <li>Addresses judged suspicious or dangerous are kept in the local history so you can review them.</li>
+      <li>The extension stores, in your browser's temporary session storage, the sites you chose to open anyway
+        (cleared when the browser closes) and the last verdict of each tab.</li>
+    </ul>
+    <p>Permissions used: <strong>webNavigation</strong> and <strong>tabs</strong> (detect the page you are opening
+      and show a warning page), <strong>storage</strong> (remember the choices above), <strong>alarms</strong>
+      (check every few minutes that the application is running), and access to <strong>127.0.0.1</strong>
+      (communicate with the local application).</p>
+
+    <h2>2. What the application does on your computer</h2>
+    <ul>
+      <li><strong>Files</strong> are analysed locally, including by Microsoft Defender already installed on Windows.
+        Only the folders you authorise (by default: Downloads) are watched, without their subfolders.</li>
+      <li><strong>Messages</strong> you paste in the Phishing Detector are analysed locally. Only their subject and
+        sender are kept in the history, never their content.</li>
+      <li>All history, alerts and settings are stored in a local database in
+        <code>%LOCALAPPDATA%\CyberWitch</code>. You can erase them at any time (Settings → Clear history) or by
+        deleting that folder.</li>
+      <li>Optional API keys you enter are encrypted with your Windows account (DPAPI).</li>
+    </ul>
+
+    <h2>3. When information leaves your computer</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr></thead>
+      <tbody>
+        <tr><td>Phishing list update</td><td>Nothing about you: the list of active phishing sites is downloaded</td><td>OpenPhish public feed (via GitHub)</td></tr>
+        <tr><td>Data-leak check (only when you click “Check” or enable monitoring)</td><td>The e-mail address or service domain you entered</td><td>XposedOrNot, or Have I Been Pwned if you added a key</td></tr>
+        <tr><td>Optional reputation services (only if you add an API key)</td><td>The address being checked, or a file's SHA-256 fingerprint (not the file)</td><td>Google Safe Browsing, VirusTotal, abuse.ch</td></tr>
+        <tr><td>“Send to VirusTotal” (only after you click and confirm)</td><td>The selected file itself</td><td>VirusTotal (Google)</td></tr>
+      </tbody>
+    </table>
+    <p>Those services have their own privacy policies. CyberWitch <strong>never asks for and never sends your
+      passwords</strong>.</p>
+
+    <h2>4. Children, changes and contact</h2>
+    <p>CyberWitch does not knowingly collect any personal data, including from children. If this policy changes,
+      the new version will be published on this page with a new date. For any question, open an issue on the
+      project's GitHub page.</p>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:50px 0">
+
+    <h1 lang="fr">Politique de confidentialité</h1>
+    <div lang="fr">
+      <p>CyberWitch est un assistant de sécurité gratuit créé par <strong>Fatima Zahra</strong>. Il ne comporte
+        <strong>ni compte, ni publicité, ni statistiques, ni pistage</strong>, et le projet n'utilise aucun
+        serveur recevant vos données.</p>
+      <p><strong>Extension :</strong> elle lit l'adresse des pages que vous ouvrez et l'envoie
+        <strong>uniquement à l'application CyberWitch sur votre propre ordinateur</strong>
+        (<code>127.0.0.1</code>). Les adresses des sites sans danger ne sont pas enregistrées ; les sites suspects ou
+        dangereux sont gardés dans l'historique local. Permissions : webNavigation et tabs (détecter la page et
+        afficher l'avertissement), storage (mémoriser vos choix), alarms (vérifier que l'application est lancée),
+        accès à 127.0.0.1 (communiquer avec l'application).</p>
+      <p><strong>Application :</strong> les fichiers et les messages sont analysés sur votre ordinateur. Seuls les
+        dossiers autorisés sont surveillés. Des messages analysés, seuls l'objet et l'expéditeur sont conservés.
+        Toutes les données sont stockées dans <code>%LOCALAPPDATA%\CyberWitch</code> et peuvent être effacées à tout
+        moment.</p>
+      <p><strong>Ce qui quitte votre ordinateur :</strong> la liste publique des sites de phishing est téléchargée
+        (rien ne vous concerne) ; l'adresse e-mail ou le domaine que vous saisissez pour vérifier une fuite
+        (XposedOrNot ou Have I Been Pwned) ; l'adresse vérifiée ou l'empreinte SHA-256 d'un fichier si vous ajoutez
+        une clé de service optionnelle ; le fichier lui-même uniquement si vous cliquez sur « Envoyer à VirusTotal »
+        et confirmez. CyberWitch ne demande et n'envoie <strong>jamais vos mots de passe</strong>.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>Made by Fatima Zahra</strong><br><span class="muted">© 2026 Fatima Zahra · You browse. We protect.</span></p>
+      <nav class="footer-links"><a href="index.html">CyberWitch</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
