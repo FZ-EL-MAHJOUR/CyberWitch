@@ -10,6 +10,7 @@ personality.** It detects phishing sites, booby-trapped files and documents, sca
 messages and data leaks — warns you with spooky Halloween alerts — and explains how
 to stay safe. It runs in the background (pumpkin tray icon), so protection continues
 even with the window closed. **Created by Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).**
+I designed and developed this project individually, as a hackathon entry for Windows 10/11.
 
 **Try it live:** the website shipped in [`docs/`](docs/index.html#demo) includes a
 working Website Protection demo — the same detection rules as the desktop app
@@ -18,7 +19,7 @@ ported to JavaScript, with the CyberWitch block shield, live counters and an
 activity log. Once GitHub Pages is enabled (see section 0 below), it is available at
 `https://<your-account>.github.io/CyberWitch/#demo`.
 
-## Quick start (English)
+## Quick start
 
 1. **Download** `CyberWitch-1.0.0-Windows.zip` from the
    [Releases](../../releases/latest) page and extract it (right-click → *Extract all*).
@@ -31,89 +32,88 @@ From source: `Lancer_CyberWitch.bat` (creates the venv and installs dependencies
 or `py -3 -m venv .venv && .venv\Scripts\pip install -r requirements.txt &&
 .venv\Scripts\python main.py`.
 
-The 7 protections, architecture, tests and privacy model are documented in French
-below. <!-- (La documentation détaillée ci-dessous est en français.) -->
-
 ---
 
-CyberWitch est une application de bureau organisée autour d'un concept : **une sorcière
-gardienne qui protège l'utilisateur contre les menaces invisibles du monde numérique.**
-Elle **détecte** les menaces, **avertit** l'utilisateur par des alertes d'Halloween et
-**explique** comment se protéger.
+CyberWitch is a desktop application built around one concept: **a guardian witch
+who protects the user from the invisible threats of the digital world.** It
+**detects** threats, **warns** the user with Halloween-style alerts, and
+**explains** how to stay safe.
 
-L'application tourne en **arrière-plan** (icône citrouille près de l'horloge) : la
-protection continue même quand la fenêtre est fermée.
+The application runs in the **background** (pumpkin icon next to the clock), so
+protection continues even when the window is closed.
 
-| Technologie | Rôle | Part du code |
+| Technology | Role | Share of the code |
 |---|---|---|
-| **Python 3** (PySide6/Qt, watchdog, requests, sqlite3) | Application, moteurs d'analyse, base de données, services | **≈ 95 %** |
-| JavaScript / HTML / CSS (Manifest V3) | Extension navigateur (relais vers le moteur Python) | ≈ 5 % |
+| **Python 3** (PySide6/Qt, watchdog, requests, sqlite3) | Application, analysis engines, database, services | **≈ 95%** |
+| JavaScript / HTML / CSS (Manifest V3) | Browser extension (relay to the Python engine) | ≈ 5% |
 
 ---
 
-**Créé par Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).**
+**Created by Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).**
 
-## 0. Publier ce dépôt sur GitHub
+## 0. Publishing this repository on GitHub
 
-1. Créez un dépôt public nommé `CyberWitch` et poussez ce dossier
+1. Create a public repository named `CyberWitch` and push this folder
    (`git init && git add . && git commit -m "CyberWitch v1.0.0" && git remote add
-   origin https://github.com/<compte>/CyberWitch.git && git push -u origin main`).
-2. **Site web (GitHub Pages)** : *Settings → Pages → Deploy from a branch*, branche
-   `main`, dossier `/docs`. Le site (bilingue, avec la **démo live** de la protection
-   des sites) est publié sur `https://<compte>.github.io/CyberWitch/` et les boutons
-   de téléchargement pointent automatiquement vers la dernière Release.
-3. **Release** : *Releases → Draft a new release*, tag `v1.0.0`, joignez
-   `dist/CyberWitch-1.0.0-Windows.zip` — le site le détecte tout seul.
-4. Le dossier `.kiro/steering/` documente le produit, l'architecture et les
-   conventions du projet pour les assistants de code (Kiro) ; il peut rester public.
+   origin https://github.com/<account>/CyberWitch.git && git push -u origin main`).
+2. **Website (GitHub Pages)**: *Settings → Pages → Deploy from a branch*, branch
+   `main`, folder `/docs`. The site (bilingual, with the **live demo** of website
+   protection) is published on `https://<account>.github.io/CyberWitch/`, and the
+   download buttons automatically point to the latest Release.
+3. **Release**: *Releases → Draft a new release*, tag `v1.0.0`, attach
+   `dist/CyberWitch-1.0.0-Windows.zip` — the site picks it up on its own.
+4. The `.kiro/steering/` folder documents the product, the architecture and the
+   project conventions for coding assistants (Kiro); it can stay public.
 
-## 1. Lancer l'application
+## 1. Running the application
 
-### Version Windows prête à l'emploi (.exe) — recommandée
+### Ready-to-use Windows version (.exe) — recommended
 
-Aucune installation, aucun Python nécessaire (Windows 10 / 11, 64 bits) :
+No installation and no Python required (Windows 10/11, 64 bits):
 
-1. Téléchargez `CyberWitch-1.0.0-Windows.zip` et extrayez-le (clic droit → *Extraire tout*).
-2. Double-cliquez sur `CyberWitch.exe`. Si Windows affiche *« Windows a protégé votre
-   ordinateur »* : *Informations complémentaires* → *Exécuter quand même* (l'application
-   n'est pas signée avec un certificat payant).
-3. L'extension se trouve dans le dossier `extension` à côté de `CyberWitch.exe`.
+1. Download `CyberWitch-1.0.0-Windows.zip` and extract it (right-click → *Extract all*).
+2. Double-click `CyberWitch.exe`. If Windows displays *“Windows protected your
+   PC”*: *More info* → *Run anyway* (the application is not signed with a paid
+   certificate).
+3. The extension is located in the `extension` folder next to `CyberWitch.exe`.
 
-Pour reconstruire l'exécutable depuis le code source :
+To rebuild the executable from the source code:
 
 ```powershell
 .venv\Scripts\python -m pip install pyinstaller
 .venv\Scripts\python packaging\build_exe.py
 ```
 
-Résultat dans `dist\` : le dossier `CyberWitch` (exe), `CyberWitch-1.0.0-Windows.zip`
-(à partager) et `CyberWitch-Extension-1.0.0.zip` (pour le Chrome Web Store).
+The result lands in `dist\`: the `CyberWitch` folder (exe),
+`CyberWitch-1.0.0-Windows.zip` (to share) and `CyberWitch-Extension-1.0.0.zip`
+(for the Chrome Web Store).
 
-### Site web de présentation (GitHub Pages / Vercel)
+### Presentation website (GitHub Pages / Vercel)
 
-Le dossier `docs/` contient le site de CyberWitch (anglais / français) : présentation des 7
-protections, **démo interactive de la protection des sites** (mêmes règles de détection que
-l'application, portées en JavaScript — bouclier de blocage, compteurs, journal d'activité),
-captures d'écran, bouton de téléchargement, étapes d'installation et
-**politique de confidentialité** (`docs/privacy.html`, exigée par le Chrome Web Store). Pages
-statiques, sans dépendance ni outil de construction.
+The `docs/` folder contains the CyberWitch website (English / French): a
+presentation of the 7 protections, the **interactive website-protection demo** (the
+same detection rules as the application, ported to JavaScript — block shield,
+counters, activity log), screenshots, download button, installation steps and the
+**privacy policy** (`docs/privacy.html`, required by the Chrome Web Store). Static
+pages, no dependency, no build tool.
 
-* **GitHub Pages** : *Settings → Pages → Deploy from a branch*, branche `main`, dossier
-  `/docs`. Le site est publié sur `https://<compte>.github.io/CyberWitch/` et les boutons de
-  téléchargement pointent automatiquement vers la dernière Release du dépôt (fichier
-  `CyberWitch-1.0.0-Windows.zip`).
-* **Vercel** : *Add New → Project*, choisir le dépôt, *Root Directory* = `docs`, *Framework* =
-  *Other*. Indiquer le dépôt GitHub dans `docs/index.html`
-  (`<meta name="cyberwitch-repo" content="compte/CyberWitch">`) pour activer les boutons.
+* **GitHub Pages**: *Settings → Pages → Deploy from a branch*, branch `main`,
+  folder `/docs`. The site is published on `https://<account>.github.io/CyberWitch/`
+  and the download buttons automatically point to the latest Release of the
+  repository (file `CyberWitch-1.0.0-Windows.zip`).
+* **Vercel**: *Add New → Project*, choose the repository, *Root Directory* = `docs`,
+  *Framework* = *Other*. Enter the GitHub repository in `docs/index.html`
+  (`<meta name="cyberwitch-repo" content="account/CyberWitch">`) to enable the
+  buttons.
 
-### Depuis le code source (Python)
+### From the source code (Python)
 
-**Prérequis :** Windows 10/11 et Python 3.10 ou plus récent (python.org).
+**Requirements:** Windows 10/11 and Python 3.10 or more recent (python.org).
 
-Double-cliquez sur **`Lancer_CyberWitch.bat`**. Au premier lancement, il crée
-l'environnement virtuel et installe les dépendances (1 à 2 minutes), puis ouvre CyberWitch.
+Double-click **`Lancer_CyberWitch.bat`**. On first launch it creates the virtual
+environment and installs the dependencies (1 to 2 minutes), then opens CyberWitch.
 
-Ou, en ligne de commande :
+Or, from the command line:
 
 ```powershell
 py -3 -m venv .venv
@@ -121,85 +121,85 @@ py -3 -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-`main.py --background` démarre directement dans la zone de notification (c'est la commande
-utilisée par l'option « Lancer avec Windows »).
+`main.py --background` starts directly in the notification area (this is the
+command used by the “Start with Windows” option).
 
-Au premier lancement, un écran d'accueil demande le prénom et l'**autorisation explicite**
-de surveiller le dossier Téléchargements.
+On first launch, a welcome screen asks for your first name and your **explicit
+permission** to watch the Downloads folder.
 
-### Langue / Language
+### Language
 
-L'interface est en **anglais par défaut** et disponible en **français**. La langue se choisit
-dès l'écran d'accueil (menu en haut à droite) ou à tout moment dans **Paramètres → Profil &
-langue** : la fenêtre, le menu de la citrouille, les alertes, les explications des moteurs
-d'analyse et l'extension navigateur passent immédiatement dans la langue choisie, sans
-redémarrage. Les titres d'alerte d'Halloween (*« A haunted website detected! »*…) restent en
-anglais, comme dans le document de conception. Les analyses déjà enregistrées gardent la langue
-dans laquelle elles ont été faites.
+The interface is in **English by default** and available in **French**. The
+language is chosen on the welcome screen (menu at the top right) or at any time in
+**Settings → Profile & language**: the window, the pumpkin menu, the alerts, the
+analysis-engine explanations and the browser extension switch immediately to the
+chosen language, without restarting. The Halloween alert titles (*“A haunted
+website detected!”*…) stay in English, as in the design brief. Analyses already
+recorded keep the language they were made in.
 
-Pour repartir de zéro avant une démonstration : `Reinitialiser_CyberWitch.bat`.
+To start from a clean slate before a demonstration: `Reinitialiser_CyberWitch.bat`.
 
-### Installer l'extension navigateur (Chrome / Edge / Brave)
+### Installing the browser extension (Chrome / Edge / Brave)
 
-1. Ouvrez `chrome://extensions` (ou `edge://extensions`).
-2. Activez le **Mode développeur**.
-3. Cliquez sur **Charger l'extension non empaquetée**.
-4. Sélectionnez le dossier **`extension`** de ce projet.
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select the **`extension`** folder of this project.
 
-L'icône citrouille apparaît dans la barre du navigateur. Si CyberWitch n'est pas lancé, elle
-affiche « OFF » et la navigation n'est jamais bloquée.
+The pumpkin icon appears in the browser toolbar. If CyberWitch is not running, it
+shows “OFF” and browsing is never blocked.
 
-### Tester rapidement chaque fonctionnalité
+### Quickly testing each feature
 
-| Fonctionnalité | Test |
+| Feature | Test |
 |---|---|
-| Website Protection | Vérifiez `http://paypal.com.secure-login.verify-account.top/login` → **Danger** |
-| Extension | Avec l'extension, ouvrez `http://185.12.44.3/bank/login.php` → page d'avertissement Halloween |
-| File Protection | Déposez n'importe quel PDF, document ou programme |
-| Phishing Detector | Bouton **Exemple de phishing** puis **Analyser** |
-| Anti-Malware | Téléchargez le fichier de test officiel EICAR (eicar.org) : alerte immédiate (Windows Defender peut aussi le supprimer, CyberWitch le signale) |
-| Fuites de données | Vérifiez `linkedin.com` (service) ou votre adresse e-mail |
-| Notifications | Page Notifications → **Aperçu** sur chaque niveau d'alerte |
+| Website Protection | Check `http://paypal.com.secure-login.verify-account.top/login` → **Danger** |
+| Extension | With the extension, open `http://185.12.44.3/bank/login.php` → Halloween warning page |
+| File Protection | Drop any PDF, document or program |
+| Phishing Detector | **Phishing example** button, then **Analyse** |
+| Anti-Malware | Download the official EICAR test file (eicar.org): immediate alert (Windows Defender may also delete it, CyberWitch reports it) |
+| Data leaks | Check `linkedin.com` (service) or your e-mail address |
+| Notifications | Notifications page → **Preview** on each alert level |
 
 ---
 
-## 2. Fonctionnalités (cahier des charges du hackathon)
+## 2. Features (hackathon brief)
 
-| # | Fonctionnalité | Implémentation |
+| # | Feature | Implementation |
 |---|---|---|
-| 1 | **Dashboard** (page d'accueil) | Message de bienvenue, état général de la protection, menaces détectées, fichiers analysés, sites suspects, quarantaine, dernières notifications, activité sur 7 jours, état de chaque module. Toutes les valeurs viennent de la base SQLite (aucune donnée fictive). |
-| 2 | **Website Protection** | L'extension envoie chaque adresse visitée au moteur Python **avant** que l'utilisateur ne poursuive ; un site dangereux est remplacé par une page d'alerte (« Retour à la sécurité » / « Continuer quand même »). Vérification manuelle et historique dans l'application. |
-| 3 | **Protection des PDF et téléchargements** | Le gardien détecte chaque téléchargement terminé et l'analyse. Pour les PDF, seuls de **véritables indicateurs** comptent : JavaScript automatique, action *Launch*, exécutable caché, exploits connus, mots-clés obfusqués, liens vers des sites dangereux. Un formulaire ou un lien seul n'est **pas** considéré comme dangereux. Alerte : *« A cursed document has been detected! Do not open it before verification. »* |
-| 4 | **Phishing Detector** | Texte collé ou e-mail `.eml`. Les 4 familles du cahier des charges : liens suspects (dont liens trompeurs), expéditeurs usurpés (nom de marque, domaine sosie, Reply-To, SPF/DKIM/DMARC), demandes de données sensibles, manipulation (urgence, peur, gain, autorité…). Chaque indicateur cite la phrase ou le lien en cause. |
-| 5 | **Protection automatique (agent)** | Le gardien (watchdog) surveille uniquement les dossiers autorisés, attend la fin du téléchargement (.crdownload, .part…), analyse, alerte, et propose la quarantaine (automatique en option). Analyse complète d'un dossier avec progression. |
-| 6 | **Fuites de données** | Adresse e-mail (XposedOrNot, gratuit ; ou Have I Been Pwned avec clé) et services utilisés (catalogue public HIBP), surveillance quotidienne avec alerte en cas de **nouvelle** fuite, recommandations personnalisées. **Aucun mot de passe n'est jamais demandé.** |
-| 7 | **Security Notifications** | Alertes animées toujours au premier plan, même fenêtre fermée : citrouille gardienne, titre d'Halloween, niveau **Danger / Warning / Protected**, explication, actions (Mettre en quarantaine, Voir les détails…), son inquiétant. Historique filtrable. |
-| 7b | **Détection des virus** | Signatures (EICAR, empreintes connues), heuristiques (double extension, programme déguisé, macros Office auto-exécutables, modèles distants, DDE, scripts PowerShell malveillants, raccourcis piégés, archives), **moteur antivirus Microsoft Defender** en local, VirusTotal / MalwareBazaar en option. Quarantaine chiffrée avec restauration. |
+| 1 | **Dashboard** (home page) | Welcome message, overall protection status, threats detected, files analysed, suspicious sites, quarantine, latest notifications, 7-day activity, state of each module. All values come from the SQLite database (no fictional data). |
+| 2 | **Website Protection** | The extension sends every visited address to the Python engine **before** the user continues; a dangerous site is replaced by an alert page (“Back to safety” / “Continue anyway”). Manual check and history inside the application. |
+| 3 | **PDF & download protection** | The guardian detects each completed download and analyses it. For PDFs, only **genuine indicators** count: automatic JavaScript, *Launch* action, hidden executable, known exploits, obfuscated keywords, links to dangerous sites. A form or a link alone is **not** considered dangerous. Alert: *“A cursed document has been detected! Do not open it before verification.”* |
+| 4 | **Phishing Detector** | Pasted text or `.eml` e-mail. The 4 families from the brief: suspicious links (including misleading links), spoofed senders (brand name, look-alike domain, Reply-To, SPF/DKIM/DMARC), requests for sensitive data, manipulation (urgency, fear, gain, authority…). Each indicator quotes the sentence or link involved. |
+| 5 | **Automatic protection (agent)** | The guardian (watchdog) watches only the authorized folders, waits for the download to finish (.crdownload, .part…), analyses, alerts, and offers quarantine (automatic as an option). Full folder analysis with progress. |
+| 6 | **Data leak alerts** | E-mail address (XposedOrNot, free; or Have I Been Pwned with a key) and services used (public HIBP catalogue), daily monitoring with an alert on **new** leaks, personalized recommendations. **A password is never asked for.** |
+| 7 | **Security Notifications** | Animated alerts always on top, even with the window closed: guardian pumpkin, Halloween title, level **Danger / Warning / Protected**, explanation, actions (Quarantine, View details…), unsettling sound. Filterable history. |
+| 7b | **Virus detection** | Signatures (EICAR, known fingerprints), heuristics (double extension, disguised program, self-executing Office macros, remote templates, DDE, malicious PowerShell scripts, booby-trapped shortcuts, archives), **Microsoft Defender antivirus engine** locally, VirusTotal / MalwareBazaar optionally. Encrypted quarantine with restore. |
 
-### Honnêteté des résultats
+### Honesty of the results
 
-* CyberWitch n'affiche jamais « fichier sain » : le verdict vert est **« Aucune menace
-  détectée »**, accompagné de la liste exacte des vérifications effectuées (sources).
-* Les services en ligne non configurés apparaissent comme « clé API non configurée ».
-* Aucun fichier n'est envoyé en ligne sans confirmation explicite (bouton « Envoyer à
-  VirusTotal » + avertissement de confidentialité).
+* CyberWitch never displays “safe file”: the green verdict is **“No threat
+  detected”**, accompanied by the exact list of checks performed (sources).
+* Unconfigured online services appear as “API key not configured”.
+* No file is sent online without explicit confirmation (“Send to VirusTotal”
+  button + privacy warning).
 
 ---
 
-## Notifications Kiroween
+## Kiroween notifications
 
-Les notifications de bureau utilisent les trois citrouilles découpées depuis l'illustration
-fournie pour le projet, avec un effet sonore Mixkit dédié à chaque niveau :
+The desktop notifications use the three pumpkins cut out from the illustration
+provided for the project, with a dedicated Mixkit sound effect for each level:
 
-- **Protected / SAFE** : `pumpkin_safe.png` + `safe.wav`
+- **Protected / SAFE**: `pumpkin_safe.png` + `safe.wav`
   (Sweeping Sparkle Presentation Intro).
-- **Warning** : `pumpkin_warning.png` + `warning.wav` (Horror Swish).
-- **Danger** : `pumpkin_danger.png` + `danger.wav` (Wolves at Scary Forest).
+- **Warning**: `pumpkin_warning.png` + `warning.wav` (Horror Swish).
+- **Danger**: `pumpkin_danger.png` + `danger.wav` (Wolves at Scary Forest).
 
-Sous Windows, la lecture audio est asynchrone. Une nouvelle alerte remplace le son précédent
-pour éviter de superposer plusieurs effets. Le réglage existant des sons de notification
-continue de contrôler leur lecture. Vérifiez les conditions de licence Mixkit applicables
-avant toute distribution publique.
+On Windows, audio playback is asynchronous. A new alert replaces the previous
+sound to avoid stacking several effects. The existing notification-sound setting
+keeps controlling their playback. Check the applicable Mixkit licence terms
+before any public distribution.
 
 ---
 
@@ -207,68 +207,68 @@ avant toute distribution publique.
 
 ```
 CyberWitch/
-├── main.py                      Point d'entrée
-├── Lancer_CyberWitch.bat        Lancement en double-clic (installe au 1er lancement)
+├── main.py                      Entry point
+├── Lancer_CyberWitch.bat        Double-click launch (installs on first run)
 ├── cyberwitch/
-│   ├── app.py                   Démarrage : instance unique, icône de notification, accueil
-│   ├── core.py                  Chef d'orchestre : moteurs + base + services + alertes
-│   ├── database.py              SQLite (historiques, notifications, quarantaine, réglages)
-│   ├── i18n.py                  Traduction (anglais par défaut, français) — fonction _()
-│   ├── locales/en.py            Catalogue anglais (≈ 750 textes)
-│   ├── secret_store.py          Clés API chiffrées avec Windows DPAPI
-│   ├── engines/                 Moteurs de détection (100 % Python)
-│   │   ├── url_scanner.py       Sites : usurpation, typosquatting, IP, punycode, TLD à risque…
-│   │   ├── threat_intel.py      Flux OpenPhish + Google Safe Browsing / VirusTotal / abuse.ch
-│   │   ├── file_scanner.py      Fichiers : type réel, Office/VBA, archives, scripts, Defender…
-│   │   ├── pdf_analyzer.py      PDF : décompression des flux, actions, JavaScript, exploits
-│   │   ├── phishing.py          Messages : liens, expéditeur, données sensibles, manipulation
-│   │   ├── breach.py            Fuites de données : e-mail et services
-│   │   └── domains.py           Connaissance des domaines (marques, suffixes, hébergeurs…)
+│   ├── app.py                   Start-up: single instance, tray icon, welcome
+│   ├── core.py                  Orchestrator: engines + database + services + alerts
+│   ├── database.py              SQLite (history, notifications, quarantine, settings)
+│   ├── i18n.py                  Translation (English default, French) — _() function
+│   ├── locales/en.py            English catalogue (≈ 750 strings)
+│   ├── secret_store.py          API keys encrypted with Windows DPAPI
+│   ├── engines/                 Detection engines (100% Python)
+│   │   ├── url_scanner.py       Websites: impersonation, typosquatting, IP, punycode, risky TLDs…
+│   │   ├── threat_intel.py      OpenPhish feed + Google Safe Browsing / VirusTotal / abuse.ch
+│   │   ├── file_scanner.py      Files: real type, Office/VBA, archives, scripts, Defender…
+│   │   ├── pdf_analyzer.py      PDF: stream decompression, actions, JavaScript, exploits
+│   │   ├── phishing.py          Messages: links, sender, sensitive data, manipulation
+│   │   ├── breach.py            Data leaks: e-mail and services
+│   │   └── domains.py           Domain knowledge (brands, suffixes, hosters…)
 │   ├── services/
-│   │   ├── download_watcher.py  Gardien des téléchargements (watchdog)
-│   │   ├── local_api.py         API HTTP locale (127.0.0.1) pour l'extension
-│   │   ├── quarantine.py        Quarantaine neutralisée + restauration
-│   │   └── autostart.py         Démarrage avec Windows (registre utilisateur)
-│   ├── ui/                      Interface PySide6 (pages, alertes, icône de notification)
-│   └── assets/                  Illustrations du hackathon, citrouilles et sons des alertes
-├── docs/                        Site web (GitHub Pages) + politique de confidentialité + captures
-├── extension/                   Extension Chrome/Edge (Manifest V3)
-├── packaging/                   Construction de CyberWitch.exe (PyInstaller)
-├── tests/                       72 tests automatisés (moteurs, services, interface, langues)
+│   │   ├── download_watcher.py  Downloads guardian (watchdog)
+│   │   ├── local_api.py         Local HTTP API (127.0.0.1) for the extension
+│   │   ├── quarantine.py        Neutralized quarantine + restore
+│   │   └── autostart.py         Start with Windows (user registry)
+│   ├── ui/                      PySide6 interface (pages, alerts, tray icon)
+│   └── assets/                  Hackathon illustrations, pumpkins and alert sounds
+├── docs/                        Website (GitHub Pages) + privacy policy + screenshots
+├── extension/                   Chrome/Edge extension (Manifest V3)
+├── packaging/                   CyberWitch.exe build (PyInstaller)
+├── tests/                       72 automated tests (engines, services, UI, languages)
 └── tools/
-    ├── build_assets.py          Extrait/découpe les illustrations de Hackathon.pdf
-    ├── render_pages.py          Génère les captures d'écran de toutes les pages
-    ├── build_site_images.py     Prépare les images optimisées du site web
-    ├── i18n_extract.py          Liste les textes à traduire / manquants
-    └── mark_strings.py          Aide à marquer les textes de l'interface avec _()
+    ├── build_assets.py          Extracts/crops the illustrations from Hackathon.pdf
+    ├── render_pages.py          Generates the screenshots of every page
+    ├── build_site_images.py     Prepares the optimized images of the website
+    ├── i18n_extract.py          Lists the strings to translate / missing ones
+    └── mark_strings.py          Helps mark UI strings with _()
 ```
 
-**Flux d'une alerte :** extension → API locale → `core.check_url()` → moteur → SQLite →
-signal Qt → alerte Halloween + compteurs du Dashboard mis à jour en direct.
+**Flow of an alert:** extension → local API → `core.check_url()` → engine → SQLite →
+Qt signal → Halloween alert + Dashboard counters updated live.
 
-Tous les traitements longs s'exécutent dans des threads de travail ; l'interface reste fluide.
+All long-running processing executes in worker threads; the interface stays fluid.
 
-### Sécurité de l'application elle-même
+### Security of the application itself
 
-* L'API locale écoute **uniquement sur 127.0.0.1**, exige un en-tête propre à l'extension et
-  refuse toute origine qui n'est pas une extension (une page web ne peut pas l'utiliser).
-* Les clés API sont chiffrées avec DPAPI (liées à la session Windows), jamais écrites en dur.
-* Les fichiers en quarantaine sont encodés : ils ne peuvent ni s'exécuter ni être ouverts.
-* Les sites sans menace visités via l'extension ne sont **pas** enregistrés (vie privée) ;
-  seuls les sites suspects ou dangereux sont gardés dans l'historique.
+* The local API listens **only on 127.0.0.1**, requires a header specific to the
+  extension and refuses any origin that is not an extension (a web page cannot use it).
+* API keys are encrypted with DPAPI (bound to the Windows session), never hard-coded.
+* Quarantined files are encoded: they can neither run nor be opened.
+* Safe websites visited through the extension are **not** recorded (privacy);
+  only suspicious or dangerous sites are kept in the history.
 
 ---
 
-## 4. Services en ligne optionnels (Paramètres → Services de vérification)
+## 4. Optional online services (Settings → Verification services)
 
-CyberWitch fonctionne **sans aucune clé**. Pour aller plus loin :
+CyberWitch works **without any key**. To go further:
 
-| Service | Apport | Coût |
+| Service | Benefit | Cost |
 |---|---|---|
-| Google Safe Browsing | Liste de Google des sites de phishing/malware | Gratuit |
-| VirusTotal | ~70 antivirus sur l'empreinte d'un fichier ou une URL | Gratuit (4 req/min) |
-| abuse.ch (URLhaus + MalwareBazaar) | Sites de distribution de malware, empreintes de malwares | Gratuit |
-| Have I Been Pwned | Recherche de fuites par e-mail (sinon XposedOrNot, gratuit) | Payant |
+| Google Safe Browsing | Google's list of phishing/malware sites | Free |
+| VirusTotal | ~70 antiviruses on a file fingerprint or a URL | Free (4 req/min) |
+| abuse.ch (URLhaus + MalwareBazaar) | Malware distribution sites, malware fingerprints | Free |
+| Have I Been Pwned | Breach search by e-mail (otherwise XposedOrNot, free) | Paid |
 
 ---
 
@@ -278,57 +278,58 @@ CyberWitch fonctionne **sans aucune clé**. Pour aller plus loin :
 .venv\Scripts\python -m unittest discover -s tests -v
 ```
 
-72 tests :
+72 tests:
 
-* **Moteurs** : URL (sites légitimes non signalés, usurpation, typosquatting, IP, punycode,
-  flux de menaces), fichiers (EICAR, PDF propres vs piégés, flux compressés, double extension,
-  archives, macros, modèles distants, scripts, raccourcis, HTML), phishing (exemples anglais et
-  français, message normal, SMS, échec DMARC, pièce jointe), fuites.
-* **Détection dans les deux langues** (`test_detection_languages.py`) : chaque détecteur est
-  exécuté en anglais **et** en français ; le verdict et le score doivent être identiques et tous
-  les textes affichés doivent être dans la langue choisie. Inclut de vrais fichiers analysés
-  par Microsoft Defender, la quarantaine, l'API de l'extension et le gardien des
-  téléchargements.
-* **Interface fonctionnelle** (`test_functional_ui.py`) : la vraie fenêtre est pilotée
-  (vérification d'un site, analyse et mise en quarantaine d'un PDF, phishing, notifications),
-  changement de langue en direct depuis les Paramètres, puis rendu de chaque page dans les deux
-  langues ; toute exception dans l'interface fait échouer le test.
-* **Traductions** (`test_i18n.py`) : chaque texte a sa traduction, placeholders identiques,
-  aucune traduction figée au chargement du code.
-* **Services** : API locale (sécurité des origines), quarantaine aller-retour, gardien des
-  téléchargements en conditions réelles.
+* **Engines**: URL (legitimate sites not flagged, impersonation, typosquatting, IP,
+  punycode, threat feeds), files (EICAR, clean vs booby-trapped PDFs, compressed
+  streams, double extension, archives, macros, remote templates, scripts,
+  shortcuts, HTML), phishing (English and French samples, normal message, SMS,
+  DMARC failure, attachment), leaks.
+* **Detection in both languages** (`test_detection_languages.py`): each detector
+  is run in English **and** in French; the verdict and the score must be identical
+  and all displayed texts must be in the chosen language. Includes real files
+  analysed by Microsoft Defender, the quarantine, the extension API and the
+  downloads guardian.
+* **Functional UI** (`test_functional_ui.py`): the real window is driven (website
+  check, analysis and quarantine of a PDF, phishing, notifications), live language
+  change from Settings, then rendering of every page in both languages; any
+  exception in the interface fails the test.
+* **Translations** (`test_i18n.py`): every string has its translation, identical
+  placeholders, no translation frozen at code load.
+* **Services**: local API (origin security), quarantine round-trip, downloads
+  guardian in real conditions.
 
-Captures d'écran de toutes les pages :
-`python tools/render_pages.py docs/screenshots/en en` (ou `fr`).
+Screenshots of every page:
+`python tools/render_pages.py docs/screenshots/en en` (or `fr`).
 
-## 6. Données locales
+## 6. Local data
 
-Tout est stocké dans `%LOCALAPPDATA%\CyberWitch` (base SQLite, quarantaine, journal).
-Paramètres → « Effacer l'historique » supprime les historiques et alertes.
+Everything is stored in `%LOCALAPPDATA%\CyberWitch` (SQLite database, quarantine,
+log). Settings → “Clear history” deletes the history and alerts.
 
 ---
 
 ## 7. License
 
-Ce projet est publié sous la licence **MIT** — voir [`LICENSE`](LICENSE).
+I publish this project under the **MIT License** — see [`LICENSE`](LICENSE).
 
 Copyright © 2026 Fatima-Zahra El Mahjour (FZ-EL-MAHJOUR).
 
-### Remarques de licence pour les ressources
+### Licence notes for the assets
 
-* Les sons d'alerte proviennent de **Mixkit** : vérifiez les conditions de licence
-  applicables avant toute redistribution.
-* Les illustrations proviennent du document de conception du hackathon (`Hackathon.pdf`).
+* The alert sounds come from **Mixkit**: check the applicable licence terms before
+  any redistribution.
+* The illustrations come from the hackathon design document (`Hackathon.pdf`).
 
-## 8. Structure du dépôt pour GitHub
+## 8. Repository layout for GitHub
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| `cyberwitch/` | Application Python (moteurs, interface PySide6, services, base SQLite) |
-| `extension/` | Extension navigateur Manifest V3 (Chrome / Edge / Brave) |
-| `docs/` | Site web GitHub Pages + démo live + politique de confidentialité |
-| `packaging/` | Script de construction de `CyberWitch.exe` (PyInstaller) |
-| `tests/` | 72 tests automatisés |
-| `tools/` | Outils de développement (captures, i18n, assets) |
-| `.kiro/steering/` | Documentation produit / architecture / conventions pour les assistants de code |
-| `dist/` | Artefacts de build (non versionnés si vous ajoutez `dist/` au `.gitignore`) |
+| `cyberwitch/` | Python application (engines, PySide6 UI, services, SQLite database) |
+| `extension/` | Manifest V3 browser extension (Chrome / Edge / Brave) |
+| `docs/` | GitHub Pages website + live demo + privacy policy |
+| `packaging/` | `CyberWitch.exe` build script (PyInstaller) |
+| `tests/` | 72 automated tests |
+| `tools/` | Development tools (screenshots, i18n, assets) |
+| `.kiro/steering/` | Product / architecture / conventions documentation for coding assistants |
+| `dist/` | Build artifacts (not versioned if you add `dist/` to `.gitignore`) |
